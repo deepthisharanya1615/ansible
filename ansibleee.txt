@@ -1,0 +1,26 @@
+sudo apt update
+
+sudo apt install ansible -y
+
+Command: whoami
+
+
+Type/paste the following YAML code inside the file and save it:
+- hosts: localhost
+  connection: local
+  tasks:
+    - name: Create a file
+      file:
+        path: /home/shehbaz/ansible_hello.txt
+        state: touch
+
+    - name: Write message
+      copy:
+        dest: /home/shehbaz/ansible_hello.txt
+        content: "Hello from Ansible!"
+
+
+
+Command: ansible-playbook setup.yml
+
+cat /home/shehbaz/ansible_hello.txt
